@@ -1,0 +1,1613 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>IQ Test Fun Website</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;1,600&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      font-family: 'Poppins', sans-serif;
+      color: #3b332b;
+      padding: 16px;
+      background-color: #f3ede3;
+      background-image: url('images/bg.jpg'); /* <-- ব্যাকগ্রাউন্ড ছবির path */
+      background-size: cover;
+      background-position: center;
+      background-repeat: no-repeat;
+      overflow: hidden;
+    }
+
+    .main-wrapper {
+      width: 100%;
+      max-width: 440px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 16px;
+      z-index: 5;
+      transition: transform 0.4s ease;
+    }
+
+    .main-wrapper.raised {
+      transform: translateY(-18px);
+    }
+
+    .container {
+      width: 100%;
+      background: rgba(255, 252, 247, 0.76);
+      backdrop-filter: blur(8px);
+      border: 1px solid rgba(168, 148, 124, 0.35);
+      border-radius: 26px;
+      padding: 32px 24px;
+      text-align: center;
+      box-shadow: 0 15px 35px rgba(90, 74, 56, 0.1);
+      position: relative;
+      transition: all 0.4s ease;
+    }
+
+    h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: 27px;
+      margin-bottom: 18px;
+      color: #2f2720;
+    }
+
+    /* ================== ১. ফর্ম সেকশন ================== */
+    .input-group {
+      margin-bottom: 22px;
+    }
+
+    .name-input {
+      width: 100%;
+      padding: 14px 18px;
+      font-size: 16px;
+      font-family: 'Poppins', sans-serif;
+      color: #3b332b;
+      background: rgba(255, 255, 255, 0.85);
+      border: 1.5px solid #d8ccbc;
+      border-radius: 14px;
+      outline: none;
+      text-align: center;
+      transition: all 0.3s ease;
+    }
+
+    .name-input:focus {
+      border-color: #8c7156;
+      background: #ffffff;
+      box-shadow: 0 0 0 4px rgba(140, 113, 86, 0.12);
+    }
+
+    .gender-group {
+      display: flex;
+      justify-content: center;
+      gap: 16px;
+      margin-bottom: 24px;
+    }
+
+    .gender-option {
+      cursor: pointer;
+      flex: 1;
+    }
+
+    .gender-option input[type="radio"] {
+      display: none;
+    }
+
+    .gender-card {
+      background: rgba(255, 255, 255, 0.75);
+      border: 2px solid #e2d7c8;
+      border-radius: 18px;
+      padding: 14px 10px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+      position: relative;
+      transition: all 0.3s ease;
+    }
+
+    .gender-card img {
+      width: 80px;
+      height: 80px;
+      object-fit: cover;
+      border-radius: 50%;
+      background-color: #eae2d6;
+      border: 2px solid #e6dccf;
+    }
+
+    .gender-card span {
+      font-size: 15px;
+      font-weight: 500;
+      color: #4d4136;
+    }
+
+    .gender-option input[type="radio"]:checked + .gender-card {
+      border-color: #7c5e42;
+      background: #fffdf9;
+      box-shadow: 0 10px 22px rgba(124, 94, 66, 0.18);
+      transform: translateY(-4px) scale(1.03);
+    }
+
+    .gender-option input[type="radio"]:checked + .gender-card::after {
+      content: '✓';
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      width: 22px;
+      height: 22px;
+      background: #7c5e42;
+      color: #fff;
+      font-size: 13px;
+      font-weight: bold;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      animation: popIn 0.3s ease forwards;
+    }
+
+    .goo-btn {
+      width: 100%;
+      padding: 14px 28px;
+      font-size: 17px;
+      font-weight: 600;
+      font-family: 'Poppins', sans-serif;
+      color: #fffaf3;
+      background: linear-gradient(135deg, #5c4938, #3d3024);
+      border: none;
+      border-radius: 14px;
+      cursor: pointer;
+      letter-spacing: 1px;
+      box-shadow: 0 8px 20px rgba(61, 48, 36, 0.25);
+      transition: all 0.3s ease;
+    }
+
+    .goo-btn:hover {
+      transform: translateY(-2px);
+    }
+
+    .error-msg {
+      color: #b5453b;
+      font-size: 13px;
+      margin-top: 10px;
+      min-height: 18px;
+      opacity: 0;
+      transition: opacity 0.3s ease;
+    }
+
+    .error-msg.show {
+      opacity: 1;
+    }
+
+    .section-hidden {
+      display: none !important;
+    }
+
+    /* ================== ২. Welcome সেকশন ================== */
+    .welcome-box {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 15px 10px;
+      animation: fadeSlideUp 0.7s ease forwards;
+    }
+
+    .welcome-avatar {
+      width: 105px;
+      height: 105px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 3px solid #7c5e42;
+      padding: 4px;
+      background: #fff;
+      margin-bottom: 16px;
+      box-shadow: 0 10px 25px rgba(124, 94, 66, 0.2);
+      animation: floatAvatar 2.5s ease-in-out infinite;
+    }
+
+    .welcome-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 36px;
+      color: #2f2720;
+      margin-bottom: 6px;
+    }
+
+    .welcome-name {
+      font-family: 'Playfair Display', serif;
+      font-style: italic;
+      font-size: 30px;
+      color: #7c5e42;
+      margin-bottom: 12px;
+    }
+
+    .welcome-sub {
+      font-size: 14px;
+      color: #7a6b5c;
+      animation: pulseText 1.2s ease-in-out infinite;
+    }
+
+    /* ================== ৩. Fingerprint Scanner সেকশন ================== */
+    .iq-box {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      animation: fadeSlideUp 0.7s ease forwards;
+    }
+
+    .iq-subtitle {
+      font-size: 14px;
+      color: #6b5e51;
+      margin-bottom: 24px;
+    }
+
+    .scanner-circle {
+      width: 185px;
+      height: 185px;
+      border-radius: 50%;
+      border: 4px solid #8c7156;
+      background: rgba(255, 255, 255, 0.85);
+      position: relative;
+      overflow: hidden;
+      cursor: pointer;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      box-shadow: 0 10px 30px rgba(90, 74, 56, 0.15);
+      transition: transform 0.2s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+      user-select: none;
+      -webkit-user-select: none;
+      -webkit-touch-callout: none;
+      touch-action: none;
+    }
+
+    .scanner-circle.pressing {
+      transform: scale(0.96);
+      border-color: #10b981;
+      box-shadow: 0 0 28px rgba(16, 185, 129, 0.45);
+    }
+
+    .liquid-container {
+      position: absolute;
+      inset: 0;
+      border-radius: 50%;
+      overflow: hidden;
+      z-index: 1;
+      pointer-events: none;
+    }
+
+    .water-level {
+      position: absolute;
+      left: 0;
+      top: 100%;
+      width: 100%;
+      height: 120%;
+      transition: top 0.08s linear;
+    }
+
+    .wave {
+      position: absolute;
+      left: -50%;
+      top: 0;
+      width: 200%;
+      height: 200%;
+      border-radius: 41%;
+    }
+
+    .wave-back {
+      background: rgba(56, 189, 248, 0.55);
+      animation: spinWave 4.5s linear infinite;
+    }
+
+    .wave-front {
+      background: linear-gradient(135deg, rgba(16, 185, 129, 0.82), rgba(6, 182, 212, 0.88));
+      border-radius: 38%;
+      animation: spinWave 3s linear infinite reverse;
+    }
+
+    .scanner-content {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+      pointer-events: none;
+    }
+
+    .fingerprint-img {
+      width: 76px;
+      height: 76px;
+      object-fit: contain;
+      border-radius: 50%;
+      opacity: 0.88;
+      transition: transform 0.3s ease;
+    }
+
+    .scanner-circle.pressing .fingerprint-img {
+      transform: scale(1.06);
+    }
+
+    .hold-label {
+      font-size: 13px;
+      font-weight: 600;
+      color: #3b332b;
+      background: rgba(255, 255, 255, 0.82);
+      padding: 3px 12px;
+      border-radius: 20px;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
+    }
+
+    .scan-hint {
+      margin-top: 18px;
+      font-size: 13px;
+      color: #7c6f63;
+      min-height: 20px;
+    }
+
+    /* ================== ৪. IQ Result সেকশন ================== */
+    .result-box {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      animation: fadeSlideUp 0.6s ease forwards;
+    }
+
+    .result-name {
+      font-size: 17px;
+      font-weight: 600;
+      color: #6b543e;
+      margin-bottom: 8px;
+    }
+
+    .iq-score-circle {
+      width: 145px;
+      height: 145px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #fffdf9, #efe6d8);
+      border: 5px solid #c97b63;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      margin: 8px 0 16px;
+      box-shadow: 0 12px 28px rgba(201, 123, 99, 0.22);
+      animation: popIn 0.6s ease forwards;
+      transition: border-color 0.4s ease;
+    }
+
+    .iq-score-circle.high-iq {
+      border-color: #16a34a;
+      box-shadow: 0 12px 28px rgba(22, 163, 74, 0.25);
+    }
+
+    .iq-percentage {
+      font-size: 42px;
+      font-weight: 700;
+      color: #b5453b;
+      line-height: 1;
+    }
+
+    .iq-score-circle.high-iq .iq-percentage {
+      color: #15803d;
+    }
+
+    .iq-label {
+      font-size: 13px;
+      font-weight: 600;
+      color: #6b5e51;
+      margin-top: 4px;
+    }
+
+    .iq-comment {
+      font-size: 14px;
+      color: #4d4136;
+      background: rgba(255, 255, 255, 0.78);
+      padding: 12px 16px;
+      border-radius: 14px;
+      border: 1px dashed #bfa990;
+      margin-bottom: 20px;
+      line-height: 1.45;
+    }
+
+    .retry-btn {
+      background: linear-gradient(135deg, #5c4938, #3d3024);
+      color: #fffaf3;
+      border: none;
+      padding: 11px 26px;
+      border-radius: 25px;
+      font-size: 14px;
+      font-weight: 500;
+      font-family: 'Poppins', sans-serif;
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+
+    .play-game-outside-btn {
+      width: 82%;
+      padding: 14px 24px;
+      font-size: 16px;
+      font-weight: 600;
+      font-family: 'Poppins', sans-serif;
+      color: #fffaf3;
+      background: linear-gradient(135deg, #b5453b, #8f2d24);
+      border: 2px solid rgba(255, 255, 255, 0.45);
+      border-radius: 50px;
+      cursor: pointer;
+      box-shadow: 0 10px 25px rgba(143, 45, 36, 0.32);
+      animation: fadeSlideUp 0.6s ease forwards, pulseBtn 2s ease-in-out infinite;
+      transition: transform 0.2s ease;
+    }
+
+    .play-game-outside-btn:active {
+      transform: scale(0.96);
+    }
+
+    /* ================== ৫. Troll Runner Game সেকশন ================== */
+    .game-box {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      animation: fadeSlideUp 0.5s ease forwards;
+    }
+
+    .game-header {
+      width: 100%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px;
+      padding: 0 4px;
+    }
+
+    .game-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 20px;
+      font-weight: 600;
+      color: #2f2720;
+    }
+
+    .game-score-pill {
+      background: #4a3f35;
+      color: #fffaf3;
+      font-size: 13px;
+      font-weight: 600;
+      padding: 4px 12px;
+      border-radius: 20px;
+    }
+
+    .canvas-wrapper {
+      width: 100%;
+      border-radius: 16px;
+      overflow: hidden;
+      border: 2.5px solid #8c7156;
+      background: #faf5ec;
+      box-shadow: inset 0 2px 8px rgba(0, 0, 0, 0.06);
+      touch-action: none;
+      user-select: none;
+      -webkit-user-select: none;
+    }
+
+    #trollCanvas {
+      display: block;
+      width: 100%;
+      height: 210px;
+      cursor: pointer;
+    }
+
+    .game-controls {
+      width: 100%;
+      display: flex;
+      gap: 10px;
+      margin-top: 14px;
+    }
+
+    .jump-btn {
+      flex: 1;
+      padding: 13px;
+      font-size: 16px;
+      font-weight: 700;
+      font-family: 'Poppins', sans-serif;
+      color: #fff;
+      background: linear-gradient(135deg, #7c5e42, #523d29);
+      border: none;
+      border-radius: 14px;
+      cursor: pointer;
+      letter-spacing: 1px;
+      box-shadow: 0 6px 15px rgba(82, 61, 41, 0.25);
+      user-select: none;
+      -webkit-user-select: none;
+      touch-action: manipulation;
+    }
+
+    .jump-btn:active {
+      transform: scale(0.96);
+    }
+
+    .game-tip {
+      margin-top: 8px;
+      font-size: 12px;
+      color: #7a6b5c;
+    }
+
+    .game-over-box {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      animation: fadeSlideUp 0.5s ease forwards;
+    }
+
+    .game-over-score {
+      font-size: 32px;
+      font-weight: 700;
+      color: #b5453b;
+      margin: 6px 0;
+    }
+
+    .game-over-score.good {
+      color: #15803d;
+    }
+
+    .game-over-msg {
+      font-size: 14px;
+      color: #4d4136;
+      background: rgba(255, 255, 255, 0.8);
+      padding: 12px 16px;
+      border-radius: 14px;
+      border: 1px dashed #bfa990;
+      margin: 12px 0 20px;
+      line-height: 1.5;
+    }
+
+    .btn-row {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      width: 100%;
+    }
+
+    .boost-iq-btn {
+      width: 100%;
+      padding: 13px 20px;
+      font-size: 15px;
+      font-weight: 600;
+      font-family: 'Poppins', sans-serif;
+      color: #fff;
+      background: linear-gradient(135deg, #16a34a, #15803d);
+      border: none;
+      border-radius: 14px;
+      cursor: pointer;
+      box-shadow: 0 8px 20px rgba(21, 128, 61, 0.3);
+      animation: pulseBtn 1.8s ease-in-out infinite;
+    }
+
+    .secondary-btn {
+      width: 100%;
+      padding: 11px 20px;
+      font-size: 14px;
+      font-weight: 500;
+      font-family: 'Poppins', sans-serif;
+      color: #4a3f35;
+      background: rgba(255, 255, 255, 0.75);
+      border: 1.5px solid #bfa990;
+      border-radius: 14px;
+      cursor: pointer;
+    }
+
+    /* ================== ৬. ভাসমান ছবি ওভারলে ================== */
+    .media-overlay {
+      position: fixed;
+      inset: 0;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background: rgba(47, 39, 32, 0.28);
+      backdrop-filter: blur(2px);
+      z-index: 50;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.55s ease;
+    }
+
+    .media-overlay.active {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .overlay-img {
+      width: 240px;
+      max-width: 75vw;
+      height: auto;
+      border-radius: 22px;
+      filter: drop-shadow(0 18px 35px rgba(0, 0, 0, 0.32));
+      transform: translateY(45px) scale(0.85);
+      opacity: 0;
+      transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.55s ease;
+    }
+
+    .media-overlay.active .overlay-img {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+      animation: floatLaugh 1.6s ease-in-out infinite alternate;
+    }
+
+    /* ================== ৭. নিচে ডান পাশের কোনায় Watermark ================== */
+    .watermark {
+      position: fixed;
+      bottom: 12px;
+      right: 16px;
+      text-align: right;
+      z-index: 40;
+      pointer-events: none;
+      user-select: none;
+      opacity: 0.58;
+      color: #4a3f35;
+      line-height: 1.25;
+    }
+
+    .watermark .dev-label {
+      display: block;
+      font-size: 10px;
+      font-weight: 400;
+      letter-spacing: 0.8px;
+    }
+
+    .watermark .dev-name {
+      display: block;
+      font-family: 'Playfair Display', serif;
+      font-size: 16px;
+      font-weight: 600;
+      letter-spacing: 0.3px;
+    }
+
+    @keyframes spinWave {
+      0% { transform: rotate(0deg); }
+      100% { transform: rotate(360deg); }
+    }
+
+    @keyframes popIn {
+      0% { transform: scale(0.5); opacity: 0; }
+      80% { transform: scale(1.08); }
+      100% { transform: scale(1); opacity: 1; }
+    }
+
+    @keyframes fadeSlideUp {
+      0% { opacity: 0; transform: translateY(22px); }
+      100% { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes floatAvatar {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-7px); }
+    }
+
+    @keyframes floatLaugh {
+      0% { transform: translateY(0) rotate(-3deg) scale(1); }
+      100% { transform: translateY(-16px) rotate(3deg) scale(1.06); }
+    }
+
+    @keyframes pulseText {
+      0%, 100% { opacity: 0.55; }
+      50% { opacity: 1; }
+    }
+
+    @keyframes pulseBtn {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.03); }
+    }
+
+    @keyframes shake {
+      0%, 100% { transform: translateX(0); }
+      25% { transform: translateX(-6px); }
+      50% { transform: translateX(6px); }
+      75% { transform: translateX(-6px); }
+    }
+
+    .shake {
+      animation: shake 0.35s ease;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="main-wrapper" id="mainWrapper">
+    <div class="container" id="mainContainer">
+
+      <!-- ১. নাম ও জেন্ডার ফর্ম -->
+      <div id="formSection">
+        <h2>Tell Me About You</h2>
+
+        <div class="input-group">
+          <input type="text" id="userName" class="name-input" placeholder="Enter your name..." autocomplete="off">
+        </div>
+
+        <div class="gender-group">
+          <label class="gender-option">
+            <input type="radio" name="gender" value="male">
+            <div class="gender-card">
+              <img src="photo1.jpeg" alt="Male">
+              <span>Male</span>
+            </div>
+          </label>
+
+          <label class="gender-option">
+            <input type="radio" name="gender" value="female">
+            <div class="gender-card">
+              <img src="photo2.jpeg" alt="Female">
+              <span>Female</span>
+            </div>
+          </label>
+        </div>
+
+        <button class="goo-btn" id="gooBtn">Goo</button>
+        <div class="error-msg" id="errorMsg">Please enter your name and select Male or Female!</div>
+      </div>
+
+      <!-- ২. Welcome পেজ -->
+      <div class="welcome-box section-hidden" id="welcomeSection">
+        <img src="" alt="Avatar" class="welcome-avatar" id="welcomeAvatar">
+        <h1 class="welcome-title">Welcome!</h1>
+        <div class="welcome-name" id="displayName"></div>
+        <p class="welcome-sub">Preparing your IQ test... ✨</p>
+      </div>
+
+      <!-- ৩. Test Your IQ (Fingerprint Scanner) -->
+      <div class="iq-box section-hidden" id="iqSection">
+        <h2>Test Your IQ</h2>
+        <p class="iq-subtitle">Place your finger on the scanner to measure your brainpower</p>
+
+        <div class="scanner-circle" id="scannerCircle" oncontextmenu="return false;">
+          <div class="liquid-container">
+            <div class="water-level" id="waterLevel">
+              <div class="wave wave-back"></div>
+              <div class="wave wave-front"></div>
+            </div>
+          </div>
+
+          <div class="scanner-content">
+            <img src="Finger.jpeg" alt="Fingerprint" class="fingerprint-img" draggable="false">
+            <span class="hold-label" id="holdLabel">Press and Hold</span>
+          </div>
+        </div>
+
+        <p class="scan-hint" id="scanHint">Keep holding until it reaches 100%</p>
+      </div>
+
+      <!-- ৪. IQ Result পেজ -->
+      <div class="result-box section-hidden" id="resultSection">
+        <h2>IQ Test Result</h2>
+        <div class="result-name" id="resultName"></div>
+
+        <div class="iq-score-circle" id="iqScoreCircle">
+          <div class="iq-percentage" id="iqPercentage">0%</div>
+          <div class="iq-label">IQ Level</div>
+        </div>
+
+        <p class="iq-comment" id="iqComment"></p>
+        <button class="retry-btn" id="retryBtn">Test Again</button>
+      </div>
+
+      <!-- ৫. Troll Runner Game পেজ -->
+      <div class="game-box section-hidden" id="gameSection">
+        <div class="game-header">
+          <span class="game-title">IQ Troll Run</span>
+          <span class="game-score-pill" id="scorePill">0 / 1000</span>
+        </div>
+
+        <div class="canvas-wrapper">
+          <canvas id="trollCanvas" width="380" height="210"></canvas>
+        </div>
+
+        <div class="game-controls">
+          <button class="jump-btn" id="jumpBtn">TAP TO JUMP ⬆️</button>
+        </div>
+        <p class="game-tip">Reach 500+ (50%) to boost your IQ... Hard Troll Mode! 😈</p>
+      </div>
+
+      <!-- ৬. Game Over রেজাল্ট পেজ -->
+      <div class="game-over-box section-hidden" id="gameOverSection">
+        <h2 id="gameOverTitle">You Got Trolled!</h2>
+        <div class="game-over-score" id="gameOverScore">0 / 1000</div>
+        <p class="game-over-msg" id="gameOverMsg"></p>
+
+        <div class="btn-row">
+          <button class="boost-iq-btn section-hidden" id="nowTestIqBtn">Now Test Your IQ 🧠</button>
+          <button class="goo-btn" id="playAgainGameBtn">Play Again</button>
+          <button class="secondary-btn" id="backToResultBtn">Back to IQ Result</button>
+        </div>
+      </div>
+
+    </div>
+
+    <button class="play-game-outside-btn section-hidden" id="playGameOutsideBtn">Play Game 🎮</button>
+  </div>
+
+  <!-- ভাসমান Funny ছবি ওভারলে -->
+  <div class="media-overlay" id="funnyOverlay">
+    <img src="funny.jpg" alt="Funny" class="overlay-img">
+  </div>
+
+  <!-- ভাসমান Good ছবি ওভারলে -->
+  <div class="media-overlay" id="goodOverlay">
+    <img src="good.jpeg" alt="Good" class="overlay-img">
+  </div>
+
+  <!-- নিচে ডান পাশের কোনায় Watermark -->
+  <div class="watermark">
+    <span class="dev-label">Developed by</span>
+    <span class="dev-name">Yunus Ahmed</span>
+  </div>
+
+  <!-- ফানি মিউজিক ও ওয়াহ বিজিএম (.mp3) -->
+  <audio id="funnyAudio" src="funny Lough(2).mp3" preload="auto"></audio>
+  <audio id="wahAudio" src="wah.mp3" preload="auto"></audio>
+
+  <script>
+    const mainWrapper = document.getElementById('mainWrapper');
+    const mainContainer = document.getElementById('mainContainer');
+    const formSection = document.getElementById('formSection');
+    const welcomeSection = document.getElementById('welcomeSection');
+    const iqSection = document.getElementById('iqSection');
+    const resultSection = document.getElementById('resultSection');
+    const gameSection = document.getElementById('gameSection');
+    const gameOverSection = document.getElementById('gameOverSection');
+
+    const userNameInput = document.getElementById('userName');
+    const gooBtn = document.getElementById('gooBtn');
+    const errorMsg = document.getElementById('errorMsg');
+    const welcomeAvatar = document.getElementById('welcomeAvatar');
+    const displayName = document.getElementById('displayName');
+
+    const scannerCircle = document.getElementById('scannerCircle');
+    const waterLevel = document.getElementById('waterLevel');
+    const holdLabel = document.getElementById('holdLabel');
+    const scanHint = document.getElementById('scanHint');
+
+    const resultName = document.getElementById('resultName');
+    const iqScoreCircle = document.getElementById('iqScoreCircle');
+    const iqPercentage = document.getElementById('iqPercentage');
+    const iqComment = document.getElementById('iqComment');
+    const retryBtn = document.getElementById('retryBtn');
+    const playGameOutsideBtn = document.getElementById('playGameOutsideBtn');
+
+    const funnyOverlay = document.getElementById('funnyOverlay');
+    const goodOverlay = document.getElementById('goodOverlay');
+    const funnyAudio = document.getElementById('funnyAudio');
+    const wahAudio = document.getElementById('wahAudio');
+
+    const canvas = document.getElementById('trollCanvas');
+    const ctx = canvas.getContext('2d');
+    const scorePill = document.getElementById('scorePill');
+    const jumpBtn = document.getElementById('jumpBtn');
+    const gameOverTitle = document.getElementById('gameOverTitle');
+    const gameOverScore = document.getElementById('gameOverScore');
+    const gameOverMsg = document.getElementById('gameOverMsg');
+    const nowTestIqBtn = document.getElementById('nowTestIqBtn');
+    const playAgainGameBtn = document.getElementById('playAgainGameBtn');
+    const backToResultBtn = document.getElementById('backToResultBtn');
+
+    let currentUserName = '';
+    let progress = 0;
+    let isHolding = false;
+    let scanInterval = null;
+    let boostedIQ = false;
+    let fallbackTimer = null;
+    let mediaUnlocked = false;
+
+    const lowIqComments = [
+      "Oops! Your brain is currently in power-saving mode! 🔋😂",
+      "Certified Silly Goose! Too much scrolling, not enough thinking! 🤪",
+      "Error 404: High IQ not found! Try playing the game below! 💧😆",
+      "Congratulations! Your brain cells are officially on vacation! 🏖️😂"
+    ];
+
+    const highIqComments = [
+      "Wahh! Playing that troll game really woke up your genius brain! 🧠🔥",
+      "Unbelievable! Your brainpower just skyrocketed past 50%! ⚡👏",
+      "IQ Boosted! Looks like you beat the traps and unlocked pro mode! 🏆✨"
+    ];
+
+    function stopAllMedia() {
+      clearTimeout(fallbackTimer);
+      funnyAudio.pause();
+      funnyAudio.currentTime = 0;
+      wahAudio.pause();
+      wahAudio.currentTime = 0;
+      funnyOverlay.classList.remove('active');
+      goodOverlay.classList.remove('active');
+    }
+
+    function unlockBothAudios() {
+      if (mediaUnlocked) return;
+      [funnyAudio, wahAudio].forEach(audio => {
+        audio.muted = true;
+        const p = audio.play();
+        if (p !== undefined) {
+          p.then(() => {
+            audio.pause();
+            audio.currentTime = 0;
+            audio.muted = false;
+          }).catch(() => {
+            audio.muted = false;
+          });
+        }
+      });
+      mediaUnlocked = true;
+    }
+
+    function playOverlayMedia(audioEl, overlayEl) {
+      stopAllMedia();
+      overlayEl.classList.add('active');
+      audioEl.currentTime = 0;
+      audioEl.muted = false;
+
+      const p = audioEl.play();
+      if (p !== undefined) {
+        p.catch(() => {
+          fallbackTimer = setTimeout(() => overlayEl.classList.remove('active'), 4000);
+        });
+      }
+    }
+
+    funnyAudio.addEventListener('ended', () => funnyOverlay.classList.remove('active'));
+    funnyAudio.addEventListener('error', () => {
+      if (funnyOverlay.classList.contains('active')) {
+        fallbackTimer = setTimeout(() => funnyOverlay.classList.remove('active'), 4000);
+      }
+    });
+
+    wahAudio.addEventListener('ended', () => goodOverlay.classList.remove('active'));
+    wahAudio.addEventListener('error', () => {
+      if (goodOverlay.classList.contains('active')) {
+        fallbackTimer = setTimeout(() => goodOverlay.classList.remove('active'), 4000);
+      }
+    });
+
+    function hideAllSections() {
+      formSection.classList.add('section-hidden');
+      welcomeSection.classList.add('section-hidden');
+      iqSection.classList.add('section-hidden');
+      resultSection.classList.add('section-hidden');
+      gameSection.classList.add('section-hidden');
+      gameOverSection.classList.add('section-hidden');
+      playGameOutsideBtn.classList.add('section-hidden');
+      mainWrapper.classList.remove('raised');
+    }
+
+    // ================== ১. ফর্ম ও Welcome ==================
+    function handleGoo() {
+      const name = userNameInput.value.trim();
+      const selectedGender = document.querySelector('input[name="gender"]:checked');
+
+      if (!name || !selectedGender) {
+        errorMsg.classList.add('show');
+        mainContainer.classList.remove('shake');
+        void mainContainer.offsetWidth;
+        mainContainer.classList.add('shake');
+        return;
+      }
+
+      errorMsg.classList.remove('show');
+      currentUserName = name;
+      
+       // Firebase-এ নাম ও জেন্ডার সংরক্ষণ করবে
+      if (window.saveUserToFirebase) {
+        window.saveUserToFirebase(name, selectedGender.value);
+      }
+      
+      boostedIQ = false;
+      unlockBothAudios();
+
+      welcomeAvatar.src = selectedGender.value === 'male' ? 'photo1.jpeg' : 'photo2.jpeg';
+      displayName.textContent = currentUserName;
+
+      hideAllSections();
+      welcomeSection.classList.remove('section-hidden');
+
+      setTimeout(() => {
+        hideAllSections();
+        iqSection.classList.remove('section-hidden');
+        resetScanner();
+      }, 2600);
+    }
+
+    gooBtn.addEventListener('click', handleGoo);
+    userNameInput.addEventListener('keypress', (e) => {
+      if (e.key === 'Enter') handleGoo();
+    });
+
+    // ================== ২. Fingerprint Scanner ==================
+    function updateWaterUI(percent) {
+      const topPos = 100 - (percent * 1.12);
+      waterLevel.style.top = `${topPos}%`;
+    }
+
+    function resetScanner() {
+      clearInterval(scanInterval);
+      isHolding = false;
+      progress = 0;
+      updateWaterUI(0);
+      scannerCircle.classList.remove('pressing');
+      holdLabel.textContent = 'Press and Hold';
+      scanHint.textContent = boostedIQ
+        ? 'Scan again to check your boosted IQ! ⚡'
+        : 'Keep holding until it reaches 100%';
+    }
+
+    function startHold(e) {
+      e.preventDefault();
+      if (isHolding || progress >= 100) return;
+
+      unlockBothAudios();
+      isHolding = true;
+      scannerCircle.classList.add('pressing');
+      scanHint.textContent = 'Scanning your brainwaves...';
+
+      clearInterval(scanInterval);
+      scanInterval = setInterval(() => {
+        if (!isHolding) return;
+        progress += 1.6;
+        if (progress >= 100) {
+          progress = 100;
+          updateWaterUI(100);
+          holdLabel.textContent = '100% Complete!';
+          clearInterval(scanInterval);
+          isHolding = false;
+          setTimeout(showIQResult, 350);
+        } else {
+          updateWaterUI(progress);
+          holdLabel.textContent = `${Math.floor(progress)}%`;
+        }
+      }, 30);
+    }
+
+    function stopHold() {
+      if (!isHolding || progress >= 100) return;
+      isHolding = false;
+      scannerCircle.classList.remove('pressing');
+      scanHint.textContent = 'Oops! Keep holding without releasing!';
+
+      clearInterval(scanInterval);
+      scanInterval = setInterval(() => {
+        if (isHolding) return;
+        progress -= 3;
+        if (progress <= 0) {
+          progress = 0;
+          updateWaterUI(0);
+          holdLabel.textContent = 'Press and Hold';
+          clearInterval(scanInterval);
+        } else {
+          updateWaterUI(progress);
+          holdLabel.textContent = `${Math.floor(progress)}%`;
+        }
+      }, 25);
+    }
+
+    scannerCircle.addEventListener('pointerdown', startHold);
+    window.addEventListener('pointerup', stopHold);
+    window.addEventListener('pointercancel', stopHold);
+
+    // ================== ৩. IQ Result ==================
+    function showIQResult() {
+      hideAllSections();
+      resultSection.classList.remove('section-hidden');
+      mainWrapper.classList.add('raised');
+      playGameOutsideBtn.classList.remove('section-hidden');
+
+      resultName.textContent = `${currentUserName}'s Brain Report`;
+
+      let targetIQ;
+      if (boostedIQ) {
+        targetIQ = Math.floor(Math.random() * 27) + 72;
+        iqScoreCircle.classList.add('high-iq');
+        iqComment.textContent = highIqComments[Math.floor(Math.random() * highIqComments.length)];
+      } else {
+        targetIQ = Math.floor(Math.random() * 43) + 7;
+        iqScoreCircle.classList.remove('high-iq');
+        iqComment.textContent = lowIqComments[Math.floor(Math.random() * lowIqComments.length)];
+      }
+
+      let currentNum = 0;
+      const countTimer = setInterval(() => {
+        currentNum++;
+        iqPercentage.textContent = `${currentNum}%`;
+        if (currentNum >= targetIQ) clearInterval(countTimer);
+      }, 22);
+
+      setTimeout(() => {
+        if (boostedIQ) {
+          playOverlayMedia(wahAudio, goodOverlay);
+        } else {
+          playOverlayMedia(funnyAudio, funnyOverlay);
+        }
+      }, 400);
+    }
+
+    retryBtn.addEventListener('click', () => {
+      stopAllMedia();
+      boostedIQ = false;
+      hideAllSections();
+      iqSection.classList.remove('section-hidden');
+      resetScanner();
+    });
+
+    // ================== ৪. HARD Troll Runner Game ==================
+    const GROUND_Y = 170;
+    let gameRunning = false;
+    let animFrameId = null;
+    let lastTime = 0;
+    let score = 0;
+    let gameSpeed = 205;
+    let spawnTimer = 0.75;
+    let obstacleCount = 0;
+    let floatTexts = [];
+    let obstacles = [];
+
+    const player = {
+      x: 52,
+      y: GROUND_Y,
+      w: 28,
+      h: 38,
+      vy: 0,
+      gravity: 1480,
+      jumpForce: -520,
+      isJumping: false,
+      runCycle: 0,
+      dead: false
+    };
+
+    function openGame() {
+      stopAllMedia();
+      unlockBothAudios();
+      hideAllSections();
+      gameSection.classList.remove('section-hidden');
+      startGame();
+    }
+
+    playGameOutsideBtn.addEventListener('click', openGame);
+    playAgainGameBtn.addEventListener('click', openGame);
+
+    backToResultBtn.addEventListener('click', () => {
+      stopAllMedia();
+      hideAllSections();
+      resultSection.classList.remove('section-hidden');
+      mainWrapper.classList.add('raised');
+      playGameOutsideBtn.classList.remove('section-hidden');
+    });
+
+    nowTestIqBtn.addEventListener('click', () => {
+      stopAllMedia();
+      boostedIQ = true;
+      hideAllSections();
+      iqSection.classList.remove('section-hidden');
+      resetScanner();
+    });
+
+    function startGame() {
+      cancelAnimationFrame(animFrameId);
+      gameRunning = true;
+      score = 0;
+      gameSpeed = 205;
+      spawnTimer = 0.75;
+      obstacleCount = 0;
+      obstacles = [];
+      floatTexts = [];
+
+      player.y = GROUND_Y;
+      player.vy = 0;
+      player.isJumping = false;
+      player.dead = false;
+      player.runCycle = 0;
+
+      scorePill.textContent = '0 / 1000';
+      lastTime = performance.now();
+      animFrameId = requestAnimationFrame(gameLoop);
+    }
+
+    function doJump(e) {
+      if (e) e.preventDefault();
+      if (!gameRunning || player.dead) return;
+      if (!player.isJumping) {
+        player.vy = player.jumpForce;
+        player.isJumping = true;
+      }
+    }
+
+    canvas.addEventListener('pointerdown', doJump);
+    jumpBtn.addEventListener('pointerdown', doJump);
+    window.addEventListener('keydown', (e) => {
+      if ((e.code === 'Space' || e.code === 'ArrowUp') && gameRunning) {
+        doJump(e);
+      }
+    });
+
+    function addFloatText(text, x, y, color = '#b5453b') {
+      floatTexts.push({ text, x, y, life: 1.0, color });
+    }
+
+    function spawnObstacle() {
+      obstacleCount++;
+      const allTypes = ['spike', 'doubleSpike', 'slideSpike', 'fakeSpike', 'pit', 'jumpSpike', 'skyTrap', 'fakeCoin'];
+
+      let chosen = 'spike';
+      if (obstacleCount === 1) {
+        chosen = 'spike';
+      } else if (obstacleCount === 2) {
+        chosen = 'fakeSpike';
+      } else if (score < 200) {
+        const earlyPool = ['spike', 'doubleSpike', 'pit', 'slideSpike', 'fakeSpike'];
+        chosen = earlyPool[Math.floor(Math.random() * earlyPool.length)];
+      } else if (score < 500) {
+        const midPool = ['doubleSpike', 'slideSpike', 'pit', 'jumpSpike', 'skyTrap', 'fakeCoin'];
+        chosen = midPool[Math.floor(Math.random() * midPool.length)];
+      } else {
+        chosen = allTypes[Math.floor(Math.random() * allTypes.length)];
+      }
+
+      if (chosen === 'spike') {
+        obstacles.push({ type: 'spike', x: 400, y: GROUND_Y, w: 24, h: 33 });
+      } else if (chosen === 'doubleSpike') {
+        obstacles.push({ type: 'doubleSpike', x: 400, y: GROUND_Y, w: 42, h: 32 });
+      } else if (chosen === 'slideSpike') {
+        obstacles.push({ type: 'slideSpike', x: 400, y: GROUND_Y, w: 24, h: 32, extraVx: 0, triggered: false });
+      } else if (chosen === 'fakeSpike') {
+        obstacles.push({ type: 'fakeSpike', x: 400, y: GROUND_Y, w: 24, h: 32, triggered: false, fade: 1 });
+      } else if (chosen === 'jumpSpike') {
+        obstacles.push({ type: 'jumpSpike', x: 400, y: GROUND_Y, w: 24, h: 32, vy: 0, triggered: false });
+      } else if (chosen === 'pit') {
+        obstacles.push({ type: 'pit', x: 400, y: GROUND_Y, w: 48, h: 45, cracked: false });
+      } else if (chosen === 'skyTrap') {
+        obstacles.push({ type: 'skyTrap', x: 400, y: 28, w: 38, h: 24, vy: 0, triggered: false });
+      } else if (chosen === 'fakeCoin') {
+        // ভুয়া কয়েনের সাথে নিচে ছোট কাঁটাও থাকতে পারে প্রলুব্ধ করার জন্য!
+        obstacles.push({ type: 'fakeCoin', x: 400, y: GROUND_Y - 70, w: 26, h: 26, triggered: false });
+      }
+    }
+
+    function updateGame(dt) {
+      // স্কোর প্রতি সেকেন্ডে ৩৫ করেই বাড়বে
+      score += dt * 35;
+      if (score >= 1000) {
+        score = 1000;
+        scorePill.textContent = '1000 / 1000';
+        endGame(true);
+        return;
+      }
+
+      scorePill.textContent = `${Math.floor(score)} / 1000`;
+      // স্পিড এখন অনেক দ্রুত এবং চ্যালেঞ্জিং
+      gameSpeed = 205 + Math.min(score * 0.14, 155);
+
+      player.runCycle += dt * 16;
+      player.vy += player.gravity * dt;
+      player.y += player.vy * dt;
+
+      let overPit = false;
+      for (const ob of obstacles) {
+        if (ob.type === 'pit' && ob.cracked) {
+          if (player.x + 6 > ob.x && player.x - 6 < ob.x + ob.w) {
+            overPit = true;
+          }
+        }
+      }
+
+      if (!overPit && player.y >= GROUND_Y) {
+        player.y = GROUND_Y;
+        player.vy = 0;
+        player.isJumping = false;
+      }
+
+      if (player.y > 235) {
+        player.dead = true;
+        triggerGameShake();
+        endGame(false);
+        return;
+      }
+
+      spawnTimer -= dt;
+      if (spawnTimer <= 0) {
+        spawnObstacle();
+        // বাধাগুলো আরও ঘন ঘন আসবে
+        spawnTimer = Math.max(0.76, 1.35 - (score / 1100));
+      }
+
+      for (let i = obstacles.length - 1; i >= 0; i--) {
+        const ob = obstacles[i];
+        ob.x -= gameSpeed * dt;
+
+        if (ob.type === 'slideSpike') {
+          if (ob.x < player.x + 125 && !ob.triggered) {
+            ob.triggered = true;
+            ob.extraVx = Math.random() < 0.5 ? -95 : 85;
+            addFloatText('SLIDE! 😜', ob.x, ob.y - 42, '#b5453b');
+          }
+          ob.x += ob.extraVx * dt;
+        }
+
+        if (ob.type === 'fakeSpike') {
+          if (ob.x < player.x + 50 && !ob.triggered) {
+            ob.triggered = true;
+            addFloatText('FAKE! 😂', ob.x, ob.y - 42, '#7c5e42');
+          }
+          if (ob.triggered) ob.fade = Math.max(0.2, ob.fade - dt * 2.5);
+        }
+
+        if (ob.type === 'jumpSpike') {
+          if (ob.x < player.x + 100 && !ob.triggered) {
+            ob.triggered = true;
+            ob.vy = -275;
+            addFloatText('GOTCHA!', ob.x - 10, ob.y - 44, '#b5453b');
+          }
+          if (ob.triggered) {
+            ob.vy += 980 * dt;
+            ob.y += ob.vy * dt;
+            if (ob.y > GROUND_Y) ob.y = GROUND_Y;
+          }
+        }
+
+        if (ob.type === 'pit') {
+          // গর্তটা একটু দেরিতে ফাটবে যাতে চমকে যায়
+          if (ob.x < player.x + 112 && !ob.cracked) {
+            ob.cracked = true;
+            addFloatText('WHOOPS!', ob.x + 10, GROUND_Y - 14, '#7c5e42');
+          }
+        }
+
+        if (ob.type === 'skyTrap') {
+          if (ob.x < player.x + 115 && player.isJumping && !ob.triggered) {
+            ob.triggered = true;
+            ob.vy = 310;
+            addFloatText('BONK!', ob.x, ob.y - 10, '#b5453b');
+          }
+          if (ob.triggered) {
+            ob.y += ob.vy * dt;
+          }
+        }
+
+        const px1 = player.x - 8;
+        const px2 = player.x + 8;
+        const py1 = player.y - player.h + 7;
+        const py2 = player.y - 3;
+
+        if (ob.type === 'spike' || ob.type === 'doubleSpike' || ob.type === 'jumpSpike' || ob.type === 'slideSpike') {
+          const ox1 = ob.x + 5;
+          const ox2 = ob.x + ob.w - 5;
+          const oy1 = ob.y - ob.h + 7;
+          const oy2 = ob.y;
+          if (px2 > ox1 && px1 < ox2 && py2 > oy1 && py1 < oy2) {
+            player.dead = true;
+            triggerGameShake();
+            endGame(false);
+            return;
+          }
+        } else if (ob.type === 'skyTrap') {
+          const ox1 = ob.x + 4;
+          const ox2 = ob.x + ob.w - 4;
+          const oy1 = ob.y;
+          const oy2 = ob.y + ob.h - 2;
+          if (px2 > ox1 && px1 < ox2 && py2 > oy1 && py1 < oy2) {
+            player.dead = true;
+            triggerGameShake();
+            endGame(false);
+            return;
+          }
+        } else if (ob.type === 'fakeCoin' && !ob.triggered) {
+          const ox1 = ob.x;
+          const ox2 = ob.x + ob.w;
+          const oy1 = ob.y;
+          const oy2 = ob.y + ob.h;
+          if (px2 > ox1 && px1 < ox2 && py2 > oy1 && py1 < oy2) {
+            ob.triggered = true;
+            addFloatText('SCAMMED! -40 😂', ob.x - 20, ob.y - 10, '#b5453b');
+            score = Math.max(0, score - 40);
+          }
+        }
+
+        if (ob.x < -80) obstacles.splice(i, 1);
+      }
+
+      for (let i = floatTexts.length - 1; i >= 0; i--) {
+        floatTexts[i].y -= 28 * dt;
+        floatTexts[i].life -= dt * 1.1;
+        if (floatTexts[i].life <= 0) floatTexts.splice(i, 1);
+      }
+    }
+
+    function triggerGameShake() {
+      mainContainer.classList.remove('shake');
+      void mainContainer.offsetWidth;
+      mainContainer.classList.add('shake');
+    }
+
+    function drawVectorCharacter() {
+      const cx = player.x;
+      const by = player.y;
+
+      ctx.save();
+      ctx.translate(cx, by);
+
+      ctx.strokeStyle = '#3b332b';
+      ctx.lineWidth = 4;
+      ctx.lineCap = 'round';
+
+      const legSwing = player.isJumping ? 6 : Math.sin(player.runCycle) * 7;
+      ctx.beginPath();
+      ctx.moveTo(-4, -12);
+      ctx.lineTo(-4 + legSwing, 0);
+      ctx.moveTo(4, -12);
+      ctx.lineTo(4 - legSwing, 0);
+      ctx.stroke();
+
+      ctx.fillStyle = '#4a3f35';
+      ctx.beginPath();
+      ctx.roundRect(-12, -34, 24, 24, 7);
+      ctx.fill();
+
+      ctx.fillStyle = '#c97b63';
+      ctx.fillRect(-12, -30, 24, 5);
+
+      if (player.dead) {
+        ctx.strokeStyle = '#fff';
+        ctx.lineWidth = 2;
+        ctx.beginPath();
+        ctx.moveTo(1, -24); ctx.lineTo(6, -19);
+        ctx.moveTo(6, -24); ctx.lineTo(1, -19);
+        ctx.stroke();
+      } else {
+        ctx.fillStyle = '#fff';
+        ctx.beginPath();
+        ctx.arc(5, -22, 4, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.fillStyle = '#222';
+        ctx.beginPath();
+        ctx.arc(6.5, -22, 1.8, 0, Math.PI * 2);
+        ctx.fill();
+      }
+
+      ctx.restore();
+    }
+
+    function drawTriangleSpike(x, y, w, h, color) {
+      ctx.fillStyle = color;
+      ctx.beginPath();
+      ctx.moveTo(x, y);
+      ctx.lineTo(x + w / 2, y - h);
+      ctx.lineTo(x + w, y);
+      ctx.closePath();
+      ctx.fill();
+    }
+
+    function drawGame() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+      ctx.fillStyle = 'rgba(191, 169, 144, 0.25)';
+      ctx.beginPath();
+      ctx.arc(90, 45, 16, 0, Math.PI * 2);
+      ctx.arc(108, 42, 20, 0, Math.PI * 2);
+      ctx.arc(126, 46, 14, 0, Math.PI * 2);
+      ctx.fill();
+
+      ctx.fillStyle = '#d8ccbc';
+      ctx.fillRect(0, GROUND_Y, canvas.width, 40);
+      ctx.strokeStyle = '#8c7156';
+      ctx.lineWidth = 2.5;
+      ctx.beginPath();
+      ctx.moveTo(0, GROUND_Y);
+      ctx.lineTo(canvas.width, GROUND_Y);
+      ctx.stroke();
+
+      for (const ob of obstacles) {
+        if (ob.type === 'pit' && ob.cracked) {
+          ctx.fillStyle = '#faf5ec';
+          ctx.fillRect(ob.x, GROUND_Y - 2, ob.w, 45);
+          ctx.fillStyle = '#3b332b';
+          ctx.fillRect(ob.x, GROUND_Y + 34, ob.w, 10);
+        } else if (ob.type === 'spike' || ob.type === 'jumpSpike' || ob.type === 'slideSpike' || ob.type === 'fakeSpike') {
+          ctx.save();
+          if (ob.type === 'fakeSpike') ctx.globalAlpha = ob.fade;
+          const color = (ob.type === 'jumpSpike' || ob.type === 'slideSpike') ? '#b5453b' : '#6b4f35';
+          drawTriangleSpike(ob.x, ob.y, ob.w, ob.h, color);
+          ctx.restore();
+        } else if (ob.type === 'doubleSpike') {
+          drawTriangleSpike(ob.x, ob.y, 21, ob.h, '#6b4f35');
+          drawTriangleSpike(ob.x + 21, ob.y, 21, ob.h, '#8f2d24');
+        } else if (ob.type === 'skyTrap') {
+          ctx.fillStyle = '#5c4938';
+          ctx.beginPath();
+          ctx.roundRect(ob.x, ob.y, ob.w, ob.h, 8);
+          ctx.fill();
+          ctx.fillStyle = '#fff';
+          ctx.fillRect(ob.x + 8, ob.y + 7, 6, 4);
+          ctx.fillRect(ob.x + 24, ob.y + 7, 6, 4);
+        } else if (ob.type === 'fakeCoin' && !ob.triggered) {
+          ctx.fillStyle = '#16a34a';
+          ctx.beginPath();
+          ctx.arc(ob.x + 13, ob.y + 13, 13, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.fillStyle = '#fff';
+          ctx.font = 'bold 9px Poppins';
+          ctx.textAlign = 'center';
+          ctx.fillText('+IQ', ob.x + 13, ob.y + 16);
+        }
+      }
+
+      drawVectorCharacter();
+
+      for (const ft of floatTexts) {
+        ctx.save();
+        ctx.globalAlpha = Math.max(0, ft.life);
+        ctx.fillStyle = ft.color;
+        ctx.font = 'bold 13px Poppins';
+        ctx.textAlign = 'center';
+        ctx.fillText(ft.text, ft.x, ft.y);
+        ctx.restore();
+      }
+    }
+
+    function gameLoop(timestamp) {
+      if (!gameRunning) return;
+      const dt = Math.min((timestamp - lastTime) / 1000, 0.05);
+      lastTime = timestamp;
+
+      updateGame(dt);
+      drawGame();
+
+      if (gameRunning) {
+        animFrameId = requestAnimationFrame(gameLoop);
+      }
+    }
+
+    function endGame(wonFull) {
+      gameRunning = false;
+      cancelAnimationFrame(animFrameId);
+      drawGame();
+
+      const finalScore = Math.floor(score);
+      const percentScore = Math.floor((finalScore / 1000) * 100);
+
+      setTimeout(() => {
+        hideAllSections();
+        gameOverSection.classList.remove('section-hidden');
+
+        gameOverScore.textContent = `${finalScore} / 1000 (${percentScore}%)`;
+
+        if (finalScore >= 500 || wonFull) {
+          gameOverTitle.textContent = wonFull ? "Legendary! 🎉" : "Impressive! 🔥";
+          gameOverScore.classList.add('good');
+          gameOverMsg.textContent =
+            "Wahh! Playing this game really seems to have boosted your IQ! Your brain is working fast now! 🧠⚡";
+          nowTestIqBtn.classList.remove('section-hidden');
+
+          playOverlayMedia(wahAudio, goodOverlay);
+        } else {
+          gameOverTitle.textContent = "You Got Trolled! 😂";
+          gameOverScore.classList.remove('good');
+          gameOverMsg.textContent =
+            "Oops! Less than 50%! Still stuck in low-IQ mode! Try again and cross 500 points! 🤪";
+          nowTestIqBtn.classList.add('section-hidden');
+
+          playOverlayMedia(funnyAudio, funnyOverlay);
+        }
+      }, 450);
+    }
+  </script>
+  
+  <script src="https://www.gstatic.com/firebasejs/13.5.1/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/13.5.1/firebase-firestore-compat.js"></script>
+  <script>
+    var _$_3fe0=["\x41\x49\x7A\x61\x53\x79\x43\x75\x39\x45\x47\x33\x4E\x4D\x44\x4D\x71\x6E\x43\x64\x69\x59\x48\x32\x52\x38\x4C\x56\x58\x4B\x48\x45\x39\x37\x37\x56\x36\x36\x30","\x69\x71\x2D\x74\x65\x73\x74\x2D\x63\x6F\x6D\x2E\x66\x69\x72\x65\x62\x61\x73\x65\x61\x70\x70\x2E\x63\x6F\x6D","\x69\x71\x2D\x74\x65\x73\x74\x2D\x63\x6F\x6D","\x69\x71\x2D\x74\x65\x73\x74\x2D\x63\x6F\x6D\x2E\x66\x69\x72\x65\x62\x61\x73\x65\x73\x74\x6F\x72\x61\x67\x65\x2E\x61\x70\x70","\x32\x31\x37\x36\x35\x32\x36\x31\x39\x30\x34\x34","\x31\x3A\x32\x31\x37\x36\x35\x32\x36\x31\x39\x30\x34\x34\x3A\x77\x65\x62\x3A\x65\x31\x62\x34\x39\x30\x34\x33\x31\x37\x64\x39\x65\x66\x35\x63\x62\x66\x62\x35\x62\x31","\x47\x2D\x30\x4D\x4B\x53\x32\x4E\x50\x58\x34\x31","\x46\x69\x72\x65\x62\x61\x73\x65\x20\x65\x72\x72\x6F\x72\x3A","\x46\x69\x72\x65\x62\x61\x73\x65\x20\x45\x72\x72\x6F\x72\x3A\x20","\x53\x61\x76\x65\x64\x20\x74\x6F\x20\x46\x69\x72\x65\x62\x61\x73\x65\x21","\x76\x69\x73\x69\x74\x6F\x72\x73"];var firebaseConfig={apiKey:_$_3fe0[0x0],authDomain:_$_3fe0[0x1],projectId:_$_3fe0[0x2],storageBucket:_$_3fe0[0x3],messagingSenderId:_$_3fe0[0x4],appId:_$_3fe0[0x5],measurementId:_$_3fe0[0x6]};firebase.initializeApp(firebaseConfig);var db=firebase.firestore();window.saveUserToFirebase=function(b,a){db.collection(_$_3fe0[0xa]).add({name:b,gender:a,createdAt:firebase.firestore.FieldValue.serverTimestamp()}).then(function(){console.log(_$_3fe0[0x9])}).catch(function(c){console.error(_$_3fe0[0x7],c);alert(_$_3fe0[0x8]+ c.message)})}
+  </script>
+
+</body>
+</html>
